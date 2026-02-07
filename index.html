@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-FIT GYM | تجربة رياضية استثنائية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --neon: #00ffcc; --main-bg: #050505; --card-bg: #121212; }
+        * { box-sizing: border-box; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        body { font-family: 'Cairo', sans-serif; background: var(--main-bg); color: white; margin: 0; overflow-x: hidden; }
+
+        /* Animation Keyframes */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        @keyframes glow { 0% { text-shadow: 0 0 10px var(--neon); } 50% { text-shadow: 0 0 30px var(--neon), 0 0 40px var(--neon); } 100% { text-shadow: 0 0 10px var(--neon); } }
+
+        nav { padding: 25px 8%; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.8); backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #222; }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 32px; letter-spacing: 2px; color: #fff; text-transform: uppercase; }
+        .logo span { color: var(--neon); animation: glow 2s infinite; }
+
+        .hero { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-attachment: fixed; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero h1 { font-size: 5.5rem; font-weight: 900; margin: 0; line-height: 1; text-transform: uppercase; font-family: 'Oswald', sans-serif; }
+        .hero p { font-size: 1.5rem; color: #ccc; margin: 20px 0; max-width: 600px; letter-spacing: 1px; }
+        .btn-neon { 
+            background: transparent; color: var(--neon); border: 2px solid var(--neon); 
+            padding: 18px 45px; font-weight: 900; font-size: 1.2rem; text-decoration: none; 
+            border-radius: 0; position: relative; overflow: hidden;
+        }
+        .btn-neon:hover { background: var(--neon); color: black; box-shadow: 0 0 50px var(--neon); transform: scale(1.05); }
+
+        .section { padding: 100px 8%; }
+        .section-title { text-align: center; font-size: 3rem; margin-bottom: 60px; font-family: 'Oswald', sans-serif; color: #fff; }
+        .section-title span { color: var(--neon); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .card { 
+            background: var(--card-bg); padding: 50px 30px; border-radius: 5px; 
+            text-align: center; border: 1px solid #222; position: relative;
+        }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 5px; background: var(--neon); opacity: 0; z-index: -1; transition: 0.5s; }
+        .card:hover::before { opacity: 0.1; }
+        .card:hover { transform: translateY(-15px); border-color: var(--neon); box-shadow: 0 10px 30px rgba(0, 255, 204, 0.1); }
+        .card i { font-size: 55px; color: var(--neon); margin-bottom: 25px; display: block; }
+        .card h3 { font-size: 1.8rem; margin-bottom: 15px; font-family: 'Oswald', sans-serif; }
+
+        .cta-banner { 
+            background: linear-gradient(45deg, #000, #111); padding: 80px 8%; 
+            border-radius: 20px; text-align: center; margin: 50px 8%; border: 1px solid var(--neon);
+        }
+        
+        .wa-btn { position: fixed; bottom: 30px; left: 30px; background: #25d366; width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 40px; color: white; text-decoration: none; box-shadow: 0 0 20px rgba(37, 211, 102, 0.5); z-index: 2000; animation: float 3s infinite ease-in-out; }
+
+        @media (max-width: 768px) { .hero h1 { font-size: 3.5rem; } .hero p { font-size: 1.1rem; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Z-FIT <span>STUDIO</span></div>
+        <div style="font-size: 0.9rem; letter-spacing: 1px; color: #888;"><i class="fas fa-map-marker-alt"></i> EL OBOUR | DIST 1</div>
+    </nav>
+
+    <section class="hero">
+        <h1>BEYOND <span>LIMITS</span></h1>
+        <p>لا نعدك بمجرد تدريبات.. نعدك بتغيير أسلوب حياتك بالكامل في العبور</p>
+        <a href="https://wa.me/201016622880" class="btn-neon">ابدأ التحدي اليوم <i class="fas fa-bolt"></i></a>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">لماذا نحن <span>مختلفون</span>؟</h2>
+        <div class="grid">
+            <div class="card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Elite Equipment</h3>
+                <p>أحدث أجهزة التدريب العالمية التي تضمن لك أداءً فائقاً ونتائج ملموسة.</p>
+            </div>
+            <div class="card" style="border-color: var(--neon);">
+                <i class="fas fa-user-shield"></i>
+                <h3>Expert Coaching</h3>
+                <p>مدربين معتمدين يتابعون تقدمك خطوة بخطوة للوصول للهدف بأمان.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-fire"></i>
+                <h3>Dynamic Vibes</h3>
+                <p>بيئة حماسية وموسيقى وإضاءة تدفعك لتخطي حدودك في كل تمرين.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-banner">
+        <h2 style="font-size: 2.5rem; font-family: 'Oswald', sans-serif;">هل أنت جاهز لتكون النسخة الأقوى منك؟</h2>
+        <p>انضم إلينا الآن واستمتع بعروض حصرية على الاشتراكات السنوية</p>
+        <a href="https://maps.google.com/?q=Z-Fit+Gym+Obour" target="_blank" style="color: var(--neon); text-decoration: none; font-weight: bold; border-bottom: 1px solid var(--neon);">اكتشف موقعنا في العبور ←</a>
+    </div>
+
+    <footer style="text-align: center; padding: 50px; color: #444; border-top: 1px solid #111;">
+        <p>© 2026 Z-FIT STUDIO | THE ART OF FITNESS</p>
+    </footer>
+
+    <a href="https://wa.me/201016622880" class="wa-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
